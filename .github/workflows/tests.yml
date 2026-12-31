@@ -20,6 +20,22 @@ jobs:
       - name: Full regression
         if: github.event_name != 'pull_request'
         run: pytest
+      - name: Restore run history
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/restore@v4
+        with:
+          path: reports/history.json
+          key: history-${{ github.run_id }}
+          restore-keys: history-
+      - name: Build dashboard
+        if: always() && github.event_name != 'pull_request'
+        run: python tools/build_dashboard.py
+      - name: Save run history
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/cache/save@v4
+        with:
+          path: reports/history.json
+          key: history-${{ github.run_id }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
