@@ -1,0 +1,5 @@
+[
+  {"id": "weak-password", "field": "password", "value": "123"},
+  {"id": "missing-first-name", "field": "first_name", "value": ""},
+  {"id": "under-18", "field": "dob", "value": "2020-01-01"}
+]

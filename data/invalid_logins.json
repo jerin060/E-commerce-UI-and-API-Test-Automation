@@ -1,0 +1,6 @@
+[
+  {"id": "wrong-password", "email": "{registered}", "password": "Wrong!123", "error": "login_error"},
+  {"id": "unknown-email", "email": "nobody@example.com", "password": "Wrong!123", "error": "login_error"},
+  {"id": "empty-email", "email": "", "password": "Wrong!123", "error": "email_error"},
+  {"id": "empty-password", "email": "{registered}", "password": "", "error": "password_error"}
+]

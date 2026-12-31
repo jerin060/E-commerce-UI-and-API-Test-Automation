@@ -1,0 +1,5 @@
+[
+  {"id": "zero", "quantity": 0},
+  {"id": "negative", "quantity": -1},
+  {"id": "above-max", "quantity": 100}
+]
