@@ -1,66 +1,91 @@
-# E-commerce UI and API Test Automation
+# E-commerce Test Automation Framework (UI + API)
 
-Automated tests for the [Practice Software Testing](https://practicesoftwaretesting.com) demo shop, built with Python, pytest and Playwright.
+![Tests](https://github.com/jerin060/ecommerce-qa-automation/actions/workflows/tests.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
+![pytest](https://img.shields.io/badge/pytest-framework-0A9EDC?logo=pytest&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-UI%20%2B%20API-2EAD33)
+![Pattern](https://img.shields.io/badge/Design-Page%20Object%20Model-orange)
 
-## Features
-- **API and UI testing** in one framework
-- **Page Object Model** for UI pages
-- **Data-driven tests** from JSON files
-- **Positive, negative, boundary and access control** cases
-- **HTML and JUnit reports**, with screenshots and traces for UI failures
-- **GitHub Actions** workflow
+**Application under test:** [Practice Software Testing](https://practicesoftwaretesting.com) (demo e-commerce shop)
 
-## Coverage
-| Area | API | UI |
-|---|---|---|
-| Products and search | 4 | 5 |
-| Registration, login, access | 11 | 5 |
-| Cart | 8 | 4 |
-| Checkout | 4 | 4 |
-| **Total: 45** | **27** | **18** |
+## Dashboard
+![Test dashboard](docs/images/report.png)
 
-## Project structure
-```
-.github/workflows/   CI workflow
-data/                test data (JSON)
-docs/                manual, Excel report and test plan, AI validation log
-pages/               page objects
-tests/api/           API tests
-tests/ui/            UI tests
-utils/               data builders, loader, schemas
-conftest.py          shared fixtures
-pytest.ini           settings and markers
-```
+## Test Summary
+| Level | Executed | Passed | Failed |
+|---|---|---|---|
+| UI | 18 | 18 | 0 |
+| API | 27 | 27 | 0 |
+| **Total** | **45** | **45** | **0** |
 
-## Setup
-Requires Python 3 and Git.
+## Test report
+
+- **[Test Report (Google Sheet)](https://docs.google.com/spreadsheets/d/1sfE9qY-c8C4eeGunKmn9Rpl7OdhsS8eBQYe_quyuBOE/edit?usp=sharing)**: test summary, test plan, test cases and bug reports.
+
+## Tools
+`Python` `pytest` `Playwright` `jsonschema` `pytest-html` `GitHub Actions` `Excel`
+
+## Scope
+| In scope | Out of scope |
+|---|---|
+| Login, registration, access control | Performance and load |
+| Products and search | Admin panel |
+| Cart and checkout | Other browsers, live postcode lookup |
+
+## Test Approach
+- **Types:** functional, negative, boundary, security, end-to-end
+- **Suites:** smoke and regression
+- **Design:** Page Object Model, data-driven tests, isolated test data
+
+## Quality Practices
+- **Quality gate:** smoke tests on pull requests
+- **Regression:** full suite on `main`
+- **Defect prevention:** negative, boundary and security cases
+- **Reliability:** traces on UI failures, no automatic retries
+- **AI-assisted testing:** AI-drafted tests
+
+## Deliverables
+- [Test plan, test cases, bug report and summary](docs/QA_Test_Report.xlsx)
+- [CI workflow](.github/workflows/tests.yml)
+
+## How to Run
 ```bash
-git clone https://github.com/YOUR_USERNAME/ecommerce-qa.git
-cd ecommerce-qa
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 playwright install chromium
+
+pytest                           # regression
+pytest -m smoke                  # smoke
+python tools/build_dashboard.py  # dashboard
 ```
 
-## Run
-```bash
-pytest                      # everything
-pytest tests/api            # API only
-pytest tests/ui --headed    # UI with a visible browser
-pytest -m smoke             # critical tests
-pytest -m negative          # also: functional, boundary, security, e2e
+## Repository Structure
 ```
-Set `API_URL` and `UI_URL` to run against another copy of the shop.
+ecommerce-qa-automation/
+├── .github/workflows/   # CI pipeline
+├── data/                # test data (JSON)
+├── docs/                # test documents
+├── pages/               # page objects
+├── tests/
+│   ├── api/             # API tests
+│   └── ui/              # UI tests
+├── tools/               # dashboard builder
+├── utils/               # helpers
+├── conftest.py          # fixtures
+├── pytest.ini           # settings
+└── requirements.txt
+```
 
-## Reports
-- `reports/report.html`: results of the last run
-- `reports/junit.xml`: results for CI tools
-- `test-results/`: screenshots and traces of failed UI tests
-- `docs/QA_Test_Report.xlsx`: test plan, test cases, bug report and summary
+## Author
 
-## CI
-Smoke tests run on pull requests. Pushes to `main` and manual runs also run the full suite. Reports are uploaded as artifacts.
 
-## Notes
-The target is a shared public demo, so tests create their own customers and carts. Failures can also come from the site being down or changed.
+**Jarin Akther** - SQA Engineer
+
+<div>
+  
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/jarin-akther-analyst)
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jerin060)
+[![Email](https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:jarinakther.analytics@gmail.com)
+
+</div>
