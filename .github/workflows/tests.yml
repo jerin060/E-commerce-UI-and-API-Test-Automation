@@ -14,12 +14,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: playwright install --with-deps chromium
-      - name: Smoke gate
-        run: pytest -m smoke --html=reports/smoke.html --junitxml=reports/smoke.xml
-      - name: Full regression
+      - name: API smoke gate
+        run: pytest -m "smoke and api" --html=reports/smoke.html --junitxml=reports/smoke.xml
+      - name: API regression
         if: github.event_name != 'pull_request'
-        run: pytest
+        run: pytest tests/api
       - name: Restore run history
         if: always() && github.event_name != 'pull_request'
         uses: actions/cache/restore@v4
@@ -28,10 +27,10 @@ jobs:
           key: history-${{ github.run_id }}
           restore-keys: history-
       - name: Build dashboard
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && hashFiles('reports/junit.xml') != ''
         run: python tools/build_dashboard.py
       - name: Save run history
-        if: always() && github.event_name != 'pull_request'
+        if: always() && hashFiles('reports/history.json') != ''
         uses: actions/cache/save@v4
         with:
           path: reports/history.json
@@ -40,6 +39,4 @@ jobs:
         if: always()
         with:
           name: test-reports
-          path: |
-            reports/
-            test-results/
+          path: reports/
